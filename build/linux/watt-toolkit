@@ -1,0 +1,10 @@
+#!/bin/bash
+run_path=$(cd -- "$(dirname -- "$(readlink -f -- "$0")")" && pwd) || exit 1
+dotnet_path="$run_path/dotnet"
+dll="$run_path/cli/watt-toolkit.dll"
+if [ ! -f "$dll" ] || [ ! -x "$dotnet_path/dotnet" ]; then
+  echo 'Watt Toolkit CLI: 缺少 cli/watt-toolkit.dll 或内置运行时' >&2
+  exit 1
+fi
+export DOTNET_ROOT="$dotnet_path"
+exec "$dotnet_path/dotnet" "$dll" "$@"
